@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Unit tests for the app's pure logic: share links, plugin options, and the Xray configuration.
+       They compile the app's own source files for plain .NET, so they run on macOS, Linux, or Windows:
+         dotnet test windows/Tests -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RootNamespace>Contrail.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <!-- Run on a newer .NET runtime too, when that is the one installed. -->
+    <RollForward>Major</RollForward>
+    <!-- Settings.cs also holds the registry-backed Launch at Login, which the tests never call. -->
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../ServerLinks.cs;../PluginOptions.cs;../XrayConfig.cs;../Settings.cs;../Log.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+</Project>

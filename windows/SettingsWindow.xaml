@@ -1,0 +1,335 @@
+<Window x:Class="Contrail.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Contrail"
+        Title="Contrail" Width="800" Height="640" MinWidth="720" MinHeight="520"
+        WindowStartupLocation="CenterScreen">
+    <!-- The same tabs, groups, rows, labels, and notes as the macOS Settings window. -->
+    <Window.Resources>
+        <Style x:Key="Group" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="16,0"/>
+        </Style>
+        <Style x:Key="Row" TargetType="DockPanel">
+            <Setter Property="MinHeight" Value="52"/>
+            <Setter Property="LastChildFill" Value="True"/>
+        </Style>
+        <Style x:Key="Divider" TargetType="Border">
+            <Setter Property="Height" Value="1"/>
+            <Setter Property="Background" Value="{DynamicResource CardStrokeColorDefaultBrush}"/>
+        </Style>
+        <Style x:Key="Label" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,16,0"/>
+        </Style>
+        <Style x:Key="Header" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="4,0,0,8"/>
+        </Style>
+        <Style x:Key="Note" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="4,6,4,20"/>
+        </Style>
+        <Style x:Key="Hint" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Margin" Value="12,0,0,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="IsHitTestVisible" Value="False"/>
+        </Style>
+        <Style x:Key="Field" TargetType="Grid">
+            <Setter Property="Width" Value="300"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="Check" TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="MinWidth" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+        </Style>
+        <!-- The two protocol choices look like one segmented control. -->
+        <Style x:Key="Segment" TargetType="RadioButton" BasedOn="{StaticResource {x:Type ToggleButton}}">
+            <Setter Property="MinWidth" Value="120"/>
+            <Setter Property="Margin" Value="0,0,4,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="IconButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Width" Value="36"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="MinWidth" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+    </Window.Resources>
+
+    <TabControl x:Name="Tabs" Margin="12,8,12,12">
+        <TabItem x:Name="ServersTab" Header="Servers">
+            <Grid Margin="8,16,8,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="240"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <DockPanel Grid.Column="0">
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0">
+                        <Button x:Name="AddButton" Style="{StaticResource IconButton}" ToolTip="Add Server"/>
+                        <Button x:Name="RemoveButton" Style="{StaticResource IconButton}" ToolTip="Remove Server"/>
+                    </StackPanel>
+                    <Border Style="{StaticResource Group}" Padding="4">
+                        <ListBox x:Name="ServerList" BorderThickness="0" Background="Transparent"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="0,4">
+                                        <TextBlock Text="{Binding DisplayName, Mode=OneWay}" FontSize="14" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{Binding Detail, Mode=OneWay}" FontSize="12" TextTrimming="CharacterEllipsis"
+                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Border>
+                </DockPanel>
+
+                <StackPanel x:Name="EmptyState" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock Text="No Servers" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Button x:Name="EmptyAddButton" Content="Add Server" Margin="0,0,8,0"/>
+                        <Button x:Name="EmptyImportButton" Content="Import from Clipboard"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <ScrollViewer x:Name="Editor" Grid.Column="2" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,0,4,0">
+                        <Border Style="{StaticResource Group}">
+                            <StackPanel>
+                                <DockPanel Style="{StaticResource Row}">
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <RadioButton x:Name="ShadowsocksOption" GroupName="Protocol" Content="Shadowsocks" Style="{StaticResource Segment}"/>
+                                        <RadioButton x:Name="VlessOption" GroupName="Protocol" Content="VLESS" Style="{StaticResource Segment}"/>
+                                    </StackPanel>
+                                    <TextBlock Text="Protocol" Style="{StaticResource Label}"/>
+                                </DockPanel>
+                                <Border Style="{StaticResource Divider}"/>
+                                <DockPanel Style="{StaticResource Row}">
+                                    <Grid DockPanel.Dock="Right" Style="{StaticResource Field}">
+                                        <TextBox x:Name="NameBox"/>
+                                        <TextBlock x:Name="NameHint" Text="Optional" Style="{StaticResource Hint}"/>
+                                    </Grid>
+                                    <TextBlock Text="Name" Style="{StaticResource Label}"/>
+                                </DockPanel>
+                                <Border Style="{StaticResource Divider}"/>
+                                <DockPanel Style="{StaticResource Row}">
+                                    <Grid DockPanel.Dock="Right" Style="{StaticResource Field}">
+                                        <TextBox x:Name="HostBox"/>
+                                        <TextBlock x:Name="HostHint" Text="Hostname or IP Address" Style="{StaticResource Hint}"/>
+                                    </Grid>
+                                    <TextBlock Text="Server" Style="{StaticResource Label}"/>
+                                </DockPanel>
+                                <Border Style="{StaticResource Divider}"/>
+                                <DockPanel Style="{StaticResource Row}">
+                                    <local:NumberField x:Name="PortField" DockPanel.Dock="Right" Minimum="1" Maximum="65535" Step="1"/>
+                                    <TextBlock Text="Port" Style="{StaticResource Label}"/>
+                                </DockPanel>
+                                <Border Style="{StaticResource Divider}"/>
+                                <!-- The Shadowsocks password, or the VLESS UUID. -->
+                                <DockPanel Style="{StaticResource Row}">
+                                    <PasswordBox x:Name="PasswordField" DockPanel.Dock="Right" Width="300" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="SecretLabel" Text="Password" Style="{StaticResource Label}"/>
+                                </DockPanel>
+                                <StackPanel x:Name="MethodRows">
+                                    <Border Style="{StaticResource Divider}"/>
+                                    <DockPanel Style="{StaticResource Row}">
+                                        <ComboBox x:Name="MethodBox" DockPanel.Dock="Right" Width="300" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Encryption" Style="{StaticResource Label}"/>
+                                    </DockPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                        <Border Height="20"/>
+
+                        <StackPanel x:Name="PluginSection">
+                            <TextBlock Text="Plugin" Style="{StaticResource Header}"/>
+                            <Border Style="{StaticResource Group}">
+                                <StackPanel>
+                                    <DockPanel Style="{StaticResource Row}">
+                                        <CheckBox x:Name="PluginBox" DockPanel.Dock="Right" Style="{StaticResource Check}"/>
+                                        <TextBlock Text="Use v2ray-plugin" Style="{StaticResource Label}"/>
+                                    </DockPanel>
+                                    <StackPanel x:Name="PluginFields">
+                                        <Border Style="{StaticResource Divider}"/>
+                                        <DockPanel Style="{StaticResource Row}">
+                                            <ComboBox x:Name="PluginModeBox" DockPanel.Dock="Right" Width="300" VerticalAlignment="Center"/>
+                                            <TextBlock Text="Mode" Style="{StaticResource Label}"/>
+                                        </DockPanel>
+                                        <Border Style="{StaticResource Divider}"/>
+                                        <DockPanel Style="{StaticResource Row}">
+                                            <CheckBox x:Name="PluginTlsBox" DockPanel.Dock="Right" Style="{StaticResource Check}"/>
+                                            <TextBlock Text="TLS" Style="{StaticResource Label}"/>
+                                        </DockPanel>
+                                        <Border Style="{StaticResource Divider}"/>
+                                        <DockPanel Style="{StaticResource Row}">
+                                            <Grid DockPanel.Dock="Right" Style="{StaticResource Field}">
+                                                <TextBox x:Name="PluginHostBox"/>
+                                                <TextBlock x:Name="PluginHostHint" Text="example.com" Style="{StaticResource Hint}"/>
+                                            </Grid>
+                                            <TextBlock Text="Host" Style="{StaticResource Label}"/>
+                                        </DockPanel>
+                                        <Border Style="{StaticResource Divider}"/>
+                                        <DockPanel Style="{StaticResource Row}">
+                                            <Grid DockPanel.Dock="Right" Style="{StaticResource Field}">
+                                                <TextBox x:Name="PluginPathBox"/>
+                                                <TextBlock x:Name="PluginPathHint" Text="/" Style="{StaticResource Hint}"/>
+                                            </Grid>
+                                            <TextBlock Text="Path" Style="{StaticResource Label}"/>
+                                        </DockPanel>
+                                        <Border Style="{StaticResource Divider}"/>
+                                        <DockPanel Style="{StaticResource Row}">
+                                            <CheckBox x:Name="PluginMuxBox" DockPanel.Dock="Right" Style="{StaticResource Check}"/>
+                                            <TextBlock Text="Multiplexing" Style="{StaticResource Label}"/>
+                                        </DockPanel>
+                                        <Border Style="{StaticResource Divider}"/>
+                                        <DockPanel Style="{StaticResource Row}">
+                                            <Grid DockPanel.Dock="Right" Style="{StaticResource Field}">
+                                                <TextBox x:Name="PluginOtherBox"/>
+                                                <TextBlock x:Name="PluginOtherHint" Text="Optional" Style="{StaticResource Hint}"/>
+                                            </Grid>
+                                            <TextBlock Text="Other Options" Style="{StaticResource Label}"/>
+                                        </DockPanel>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                            <TextBlock Style="{StaticResource Note}"
+                                       Text="These must match the plugin settings on the server. QUIC always uses TLS. Other Options are passed to v2ray-plugin as they are, separated by semicolons."/>
+                        </StackPanel>
+
+                        <StackPanel x:Name="RealitySection">
+                            <TextBlock Text="REALITY" Style="{StaticResource Header}"/>
+                            <Border Style="{StaticResource Group}">
+                                <StackPanel>
+                                    <DockPanel Style="{StaticResource Row}">
+                                        <Grid DockPanel.Dock="Right" Style="{StaticResource Field}">
+                                            <TextBox x:Name="SniBox"/>
+                                            <TextBlock x:Name="SniHint" Text="www.example.com" Style="{StaticResource Hint}"/>
+                                        </Grid>
+                                        <TextBlock Text="Server Name" Style="{StaticResource Label}"/>
+                                    </DockPanel>
+                                    <Border Style="{StaticResource Divider}"/>
+                                    <DockPanel Style="{StaticResource Row}">
+                                        <Grid DockPanel.Dock="Right" Style="{StaticResource Field}">
+                                            <TextBox x:Name="PublicKeyBox"/>
+                                        </Grid>
+                                        <TextBlock Text="Public Key" Style="{StaticResource Label}"/>
+                                    </DockPanel>
+                                    <Border Style="{StaticResource Divider}"/>
+                                    <DockPanel Style="{StaticResource Row}">
+                                        <Grid DockPanel.Dock="Right" Style="{StaticResource Field}">
+                                            <TextBox x:Name="ShortIdBox"/>
+                                            <TextBlock x:Name="ShortIdHint" Text="Optional" Style="{StaticResource Hint}"/>
+                                        </Grid>
+                                        <TextBlock Text="Short ID" Style="{StaticResource Label}"/>
+                                    </DockPanel>
+                                    <Border Style="{StaticResource Divider}"/>
+                                    <DockPanel Style="{StaticResource Row}">
+                                        <ComboBox x:Name="FingerprintBox" DockPanel.Dock="Right" Width="300" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Fingerprint" Style="{StaticResource Label}"/>
+                                    </DockPanel>
+                                    <Border Style="{StaticResource Divider}"/>
+                                    <DockPanel Style="{StaticResource Row}">
+                                        <ComboBox x:Name="FlowBox" DockPanel.Dock="Right" Width="300" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Flow" Style="{StaticResource Label}"/>
+                                    </DockPanel>
+                                    <Border Style="{StaticResource Divider}"/>
+                                    <DockPanel Style="{StaticResource Row}">
+                                        <Grid DockPanel.Dock="Right" Style="{StaticResource Field}">
+                                            <TextBox x:Name="SpiderXBox"/>
+                                            <TextBlock x:Name="SpiderXHint" Text="Optional" Style="{StaticResource Hint}"/>
+                                        </Grid>
+                                        <TextBlock Text="SpiderX" Style="{StaticResource Label}"/>
+                                    </DockPanel>
+                                </StackPanel>
+                            </Border>
+                            <TextBlock Style="{StaticResource Note}"
+                                       Text="Copy these from the server's REALITY settings, or import a vless:// link."/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal">
+                            <Button x:Name="CopyLinkButton" Content="Copy Link" Margin="0,0,8,0"/>
+                            <Button x:Name="ImportButton" Content="Import from Clipboard"/>
+                            <TextBlock x:Name="CopiedText" Text="Copied" Margin="12,0,0,0" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" Visibility="Collapsed"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </TabItem>
+
+        <TabItem Header="General">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="8,16,12,8">
+                    <TextBlock Text="Local Proxy" Style="{StaticResource Header}"/>
+                    <Border Style="{StaticResource Group}">
+                        <StackPanel>
+                            <DockPanel Style="{StaticResource Row}">
+                                <local:NumberField x:Name="LocalPortField" DockPanel.Dock="Right" Minimum="1024" Maximum="65535" Step="1"/>
+                                <TextBlock Text="Port" Style="{StaticResource Label}"/>
+                            </DockPanel>
+                            <Border Style="{StaticResource Divider}"/>
+                            <DockPanel Style="{StaticResource Row}">
+                                <CheckBox x:Name="LanBox" DockPanel.Dock="Right" Style="{StaticResource Check}"/>
+                                <TextBlock Text="Allow Connections from Other Devices" Style="{StaticResource Label}"/>
+                            </DockPanel>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock x:Name="LocalNote" Style="{StaticResource Note}"/>
+
+                    <Border Style="{StaticResource Group}">
+                        <DockPanel Style="{StaticResource Row}">
+                            <CheckBox x:Name="SystemProxyBox" DockPanel.Dock="Right" Style="{StaticResource Check}"/>
+                            <TextBlock Text="Set as System Proxy" Style="{StaticResource Label}"/>
+                        </DockPanel>
+                    </Border>
+                    <TextBlock Style="{StaticResource Note}"
+                               Text="While Contrail is on, apps that use the system proxy settings go through it."/>
+
+                    <TextBlock Text="Rule Lists" Style="{StaticResource Header}"/>
+                    <Border Style="{StaticResource Group}">
+                        <StackPanel>
+                            <DockPanel Style="{StaticResource Row}">
+                                <CheckBox x:Name="AutoUpdateBox" DockPanel.Dock="Right" Style="{StaticResource Check}"/>
+                                <TextBlock Text="Update Automatically" Style="{StaticResource Label}"/>
+                            </DockPanel>
+                            <Border Style="{StaticResource Divider}"/>
+                            <DockPanel Style="{StaticResource Row}">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                    <TextBlock x:Name="RulesText" VerticalAlignment="Center" Margin="0,0,12,0"
+                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                    <Button x:Name="UpdateNowButton" Content="Update Now" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <TextBlock Text="Last Updated" Style="{StaticResource Label}"/>
+                            </DockPanel>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Style="{StaticResource Note}"
+                               Text="Bypass China and GFW List Only use public lists of China IP ranges and domains, updated weekly."/>
+
+                    <Border Style="{StaticResource Group}">
+                        <DockPanel Style="{StaticResource Row}">
+                            <CheckBox x:Name="LoginBox" DockPanel.Dock="Right" Style="{StaticResource Check}"/>
+                            <TextBlock Text="Launch at Login" Style="{StaticResource Label}"/>
+                        </DockPanel>
+                    </Border>
+                    <TextBlock x:Name="VersionText" Style="{StaticResource Note}" Margin="4,12,4,8"/>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+</Window>

@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- Lets the Windows-only project build on macOS and Linux. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <RootNamespace>Contrail</RootNamespace>
+    <AssemblyName>Contrail</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Contrail.ico</ApplicationIcon>
+    <Version>1.0.1</Version>
+    <!-- Set by build.sh from the number of commits; ends up as the file version's last part. -->
+    <BuildNumber Condition="'$(BuildNumber)' == ''">0</BuildNumber>
+    <FileVersion>$(Version).$(BuildNumber)</FileVersion>
+    <Product>Contrail</Product>
+    <Copyright>Copyright © 2026 Rui Ying</Copyright>
+
+    <!-- One self-contained Contrail.exe: no .NET install needed on the PC. -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+    <!-- build.sh publishes into build/, and Tests/ is its own project; keep both out of the app's files. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);build/**;Tests/**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <!-- sslocal, v2ray-plugin, Xray, and the built-in rule lists, staged by ../deps/fetch.sh windows.
+       Extracted to %LOCALAPPDATA%\Contrail\bin at startup (see Bundle.cs). -->
+  <ItemGroup>
+    <EmbeddedResource Include="../deps/build/windows/sslocal.exe" LogicalName="bin/sslocal.exe" />
+    <EmbeddedResource Include="../deps/build/windows/v2ray-plugin.exe" LogicalName="bin/v2ray-plugin.exe" />
+    <EmbeddedResource Include="../deps/build/windows/xray.exe" LogicalName="bin/xray.exe" />
+    <EmbeddedResource Include="../deps/build/acl/*.acl" LogicalName="acl/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../deps/build/geo/*.dat" LogicalName="geo/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../deps/build/ss-version" LogicalName="version/shadowsocks-rust" />
+    <EmbeddedResource Include="../deps/build/v2ray-plugin-version" LogicalName="version/v2ray-plugin" />
+    <EmbeddedResource Include="../deps/build/xray-version" LogicalName="version/xray" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,20 @@
+.DS_Store
+.env
+# Local notes and settings, never committed
+*.local.*
+
+# Downloaded and staged release binaries (deps/fetch.sh)
+deps/cache/
+deps/build/
+
+# App and test builds
+macos/build/
+macos/.build/
+windows/bin/
+windows/obj/
+windows/Tests/bin/
+windows/Tests/obj/
+windows/build/
+
+# Release packages (package.sh)
+dist/
