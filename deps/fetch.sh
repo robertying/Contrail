@@ -11,7 +11,7 @@ cd "$(dirname "$0")"
 
 SS_VERSION=1.25.0          # https://github.com/shadowsocks/shadowsocks-rust/releases
 V2RAY_PLUGIN_VERSION=1.5.0 # https://github.com/shadowsocks/v2ray-plugin/releases
-XRAY_VERSION=26.11.9       # https://github.com/XTLS/Xray-core/releases
+XRAY_VERSION=26.12.22      # https://github.com/XTLS/Xray-core/releases
 GEO_URL=https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download
 ACL_URL=https://cdn.jsdelivr.net/gh/robertying/shadowsocks-acl@main
 ACLS="chinalist gfwlist lanlist"
@@ -22,8 +22,8 @@ sum_for() {
     shadowsocks-v1.25.0.x86_64-pc-windows-msvc.zip) echo 882151ea5c52941d4a3360ebd12c74c6d6bd1b599596089ef1811b379c705666 ;;
     v2ray-plugin-darwin-arm64-v1.5.0.tar.gz) echo 75812dddb360aed4148b5860998e5e9c4f7a7e622a4ab235fd6b26c068b4f571 ;;
     v2ray-plugin-windows-amd64-v1.5.0.tar.gz) echo 2a49c79681a77396dc3e3ad9976a248c8198eed4b1cd8425759056add893fbd5 ;;
-    Xray-macos-arm64-v8a-v26.11.9.zip) echo 233f0c66681cd0726f81a6b2b6ed6a5710869e312047b522e46ed53035bebd26 ;;
-    Xray-windows-64-v26.11.9.zip) echo 1262522266337b824f07beb8e1375786b437683b3890105469088f8e17e0a69d ;;
+    Xray-macos-arm64-v8a-v26.12.22.zip) echo c3557df4142391c5d10e9f05ef35bd7ed5ea0bb6e6d847eeb03ec350db2f130d ;;
+    Xray-windows-64-v26.12.22.zip) echo 911102b2e68f91e38c44a54081657c25c586a1f4119a809b68e24c2e382a369d ;;
   esac
 }
 

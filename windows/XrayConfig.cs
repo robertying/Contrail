@@ -35,15 +35,11 @@ static class XrayConfig {
                     ["tag"] = "proxy",
                     ["protocol"] = "vless",
                     ["settings"] = new JsonObject {
-                        ["vnext"] = new JsonArray(new JsonObject {
-                            ["address"] = s.Host.Trim(),   // IPv6 without brackets
-                            ["port"] = s.Port,
-                            ["users"] = new JsonArray(new JsonObject {
-                                ["id"] = uuid,
-                                ["encryption"] = "none",
-                                ["flow"] = s.Flow.Trim(),
-                            }),
-                        }),
+                        ["address"] = s.Host.Trim(),   // IPv6 without brackets
+                        ["port"] = s.Port,
+                        ["id"] = uuid,
+                        ["encryption"] = "none",
+                        ["flow"] = s.Flow.Trim(),
                     },
                     ["streamSettings"] = new JsonObject {
                         ["network"] = "raw",
@@ -51,8 +47,7 @@ static class XrayConfig {
                         ["realitySettings"] = reality,
                     },
                 },
-                new JsonObject { ["tag"] = "direct", ["protocol"] = "freedom" },
-                new JsonObject { ["tag"] = "block", ["protocol"] = "blackhole" }),
+                new JsonObject { ["tag"] = "direct", ["protocol"] = "freedom" }),
             ["routing"] = Routing(routing),
         };
         return config.ToJsonString(new JsonSerializerOptions { WriteIndented = false });
