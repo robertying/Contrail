@@ -360,7 +360,7 @@ sealed class Runner {
     /// Logs a line of engine (or v2ray-plugin) output and remembers it as the likely reason if it exits.
     void OnLine(string? line) {
         if (string.IsNullOrWhiteSpace(line)) return;
-        // sslocal: "… shadowsocks socks TCP listening on 127.0.0.1:1080"; Xray: "… core: Xray 26.11.9 started".
+        // sslocal: "… shadowsocks socks TCP listening on 127.0.0.1:1080"; Xray: "… core: Xray 26.12.22 started".
         if (line.Contains("TCP listening on") || (line.Contains("core: Xray") && line.Contains("started"))) {
             listening = true;
             // Errors before the engine was ready (such as a DNS setup warning) don't explain a later exit.

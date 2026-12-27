@@ -31,23 +31,15 @@ enum XrayConfig {
                     "tag": "proxy",
                     "protocol": "vless",
                     "settings": [
-                        "vnext": [
-                            [
-                                "address": s.trimmedHost,
-                                "port": s.port,
-                                "users": [
-                                    [
-                                        "id": uuid.trimmingCharacters(in: .whitespaces), "encryption": "none",
-                                        "flow": s.flow,
-                                    ]
-                                ],
-                            ]
-                        ]
+                        "address": s.trimmedHost,
+                        "port": s.port,
+                        "id": uuid.trimmingCharacters(in: .whitespaces),
+                        "encryption": "none",
+                        "flow": s.flow,
                     ],
                     "streamSettings": ["network": "raw", "security": "reality", "realitySettings": reality],
                 ],
                 ["tag": "direct", "protocol": "freedom"],
-                ["tag": "block", "protocol": "blackhole"],
             ],
             "routing": rules(for: routing),
         ]
