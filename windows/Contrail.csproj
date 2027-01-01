@@ -19,7 +19,7 @@
     <BuildNumber Condition="'$(BuildNumber)' == ''">0</BuildNumber>
     <FileVersion>$(Version).$(BuildNumber)</FileVersion>
     <Product>Contrail</Product>
-    <Copyright>Copyright © 2026 Rui Ying</Copyright>
+    <Copyright>Copyright © 2027 Rui Ying</Copyright>
 
     <!-- One self-contained Contrail.exe: no .NET install needed on the PC. -->
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
