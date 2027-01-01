@@ -14,6 +14,6 @@
   <key>LSMinimumSystemVersion</key><string>14.0</string>
   <!-- Menu bar only: no Dock icon, no app menu. -->
   <key>LSUIElement</key><true/>
-  <key>NSHumanReadableCopyright</key><string>Copyright © 2026 Rui Ying</string>
+  <key>NSHumanReadableCopyright</key><string>Copyright © 2027 Rui Ying</string>
 </dict>
 </plist>
